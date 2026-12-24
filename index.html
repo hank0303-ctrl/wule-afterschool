@@ -100,13 +100,17 @@
 
     /* Children stay in the clear part of the photo, above the copy on phones. */
     .hero {
-      background: var(--ink); color: white; position: relative; isolation: isolate;
+      background: var(--ink); color: white; position: relative; isolation: isolate; overflow: hidden;
       padding: 0; display: flex; flex-direction: column; justify-content: flex-end;
     }
     .hero-photo {
       position: absolute; z-index: -2; top: 0; right: 0; width: 100%; height: 70%;
       object-position: 64% 16%;
     }
+    .hero-photo:not(.active) { opacity: 0; }
+    .hero-photo.wushu { object-position: 43% 18%; }
+    .hero-photo.fitness { object-position: 26% 50%; }
+    .hero-photo.tumble { object-position: 54% 0; }
     .hero::before {
       content: ""; position: absolute; inset: 0; z-index: -1;
       background: linear-gradient(0deg, var(--ink) 30%, rgba(11,26,48,.9) 46%, transparent 71%);
@@ -116,9 +120,19 @@
     .location { font-size: .94rem; }
     .location .icon, .times .icon { width: 18px; height: 18px; color: var(--gold); }
     .location span { border-left: 1px solid #ffffff85; padding-left: 11px; margin-left: 4px; line-height: 1.1; }
-    .hero h1 { font-size: 2.6rem; line-height: 1.14; margin: 12px 0 14px; }
+    .hero h1 { font-size: 2.6rem; line-height: 1.14; margin: 12px 0 6px; }
     .hero h1 span { display: block; color: var(--gold); }
-    .hero-sub { font-size: 1.13rem; font-weight: 700; }
+    .hero-sub { display: flex; align-items: center; font-size: 1.08rem; font-weight: 700; gap: 6px; }
+    .hero-sub button { position: relative; min-height: 44px; min-width: 44px; }
+    .hero-sub button:first-child { margin-left: -4px; }
+    .hero-sub button[aria-pressed]::after {
+      content: ""; position: absolute; inset: auto 4px 2px; height: 3px;
+      background: var(--gold); transform: scaleX(0); transform-origin: left;
+    }
+    .hero-sub button[aria-pressed="true"] { color: var(--gold); }
+    .hero-sub button[aria-pressed="true"]::after { transform: scaleX(1); }
+    .motion-toggle .icon { vertical-align: middle; width: 17px; height: 17px; }
+    .motion-toggle.playing .play, .motion-toggle:not(.playing) .pause { display: none; }
     .times { font-size: .94rem; color: #e9eff7; margin: 7px 0 22px; font-weight: 500; }
     .hero .actions { flex-wrap: wrap; }
     .hero .btn { flex: 1 0 auto; }
@@ -308,7 +322,10 @@
       .hero-copy { padding: 60px 0; }
       .hero-photo { height: 100%; width: 72%; object-position: 60% 33%; }
       .hero::before { background: linear-gradient(90deg, var(--ink) 28%, rgba(16,31,57,.89) 38%, transparent 62%); }
-      .hero h1 { font-size: 3.5rem; margin: 16px 0 22px; }
+      .hero h1 { font-size: 3.5rem; margin: 16px 0 14px; }
+      .hero-sub { gap: 16px; }
+      .hero-photo.wushu { object-position: 38% 25%; }
+      .hero-photo.fitness { object-position: 82% 50%; }
       .hero-sub { font-size: 1.35rem; }
       .times, .location { font-size: 1.03rem; }
       .times { margin: 12px 0 28px; }
@@ -369,6 +386,31 @@
       .s-name { font-size: 1.13rem; }
       .pcard { padding: 22px; }
       .pcard h3, .wcard h3, .vcard h3 { font-size: 1.2rem; }
+    }
+    @keyframes rise {
+      from { transform: translateY(14px); opacity: .15; }
+      to { transform: none; opacity: 1; }
+    }
+    @keyframes strike {
+      from { transform: translateX(-24px) skew(-9deg); opacity: .3; }
+      70% { transform: translateX(3px); }
+      to { transform: none; opacity: 1; }
+    }
+    @keyframes push-in { from { transform: scale(1); } to { transform: scale(1.055); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero h1 { animation: strike .5s ease-out; }
+      .hero h1 span { animation: strike .48s .13s ease-out backwards; }
+      .hero-sub, .hero .times, .hero .actions { animation: rise .46s .2s ease-out backwards; }
+      .hero .actions { animation-delay: .32s; }
+      .hero-photo { transition: opacity .65s; transform-origin: 60% 38%; }
+      .hero-photo.active, .hero-photo.leaving { animation: push-in 6.5s ease-out both; }
+      .hero:not(.rotating) .hero-photo, .hero-photo.leaving { animation-play-state: paused; }
+      .hero-sub button::after { transition: transform .32s; }
+      .btn { transition: transform .2s, background .2s; }
+      .btn:active, .gi:active { transform: scale(.96); }
+      .menu.expanded, details[open] p, dialog[open] { animation: rise .22s ease-out; }
+      .arrived { animation: rise .42s var(--delay, 0s) ease-out backwards; }
+      .arrived.title::before { animation: strike .42s ease-out; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; }
@@ -467,11 +509,23 @@ SOFTWARE.
 
 <main>
 <section class="hero" id="home">
-  <img class="hero-photo" src="images/class-boxing.jpg" alt="教練舉起拳靶，孩子專注練習出拳" fetchpriority="high" width="1541" height="1024" />
+  <img class="hero-photo active" src="images/class-boxing.jpg" alt="教練舉起拳靶，孩子專注練習出拳" fetchpriority="high" width="1541" height="1024" />
+  <img class="hero-photo wushu" src="images/gallery-wushu-punch.jpg" alt="武術課練習掌法" aria-hidden="true" fetchpriority="low" />
+  <img class="hero-photo fitness" src="images/course-fitness.webp" alt="體能課雙人核心練習" aria-hidden="true" fetchpriority="low" />
+  <img class="hero-photo tumble" src="images/course-tumble.webp" alt="翻滾課練習倒立" aria-hidden="true" fetchpriority="low" />
   <div class="container hero-copy">
     <p class="location"><svg class="icon" aria-hidden="true"><use href="#map-pin"/></svg> 青埔 A18 <span>幼兒園中班至國小六年級</span></p>
     <h1>武樂兒童<span>課後運動班</span></h1>
-    <p class="hero-sub">武術・拳擊・體能・翻滾</p>
+    <div class="hero-sub" role="group" aria-label="課程照片">
+      <button type="button" aria-pressed="true">拳擊</button>
+      <button type="button" aria-pressed="false">武術</button>
+      <button type="button" aria-pressed="false">體能</button>
+      <button type="button" aria-pressed="false">翻滾</button>
+      <button type="button" class="motion-toggle" aria-label="播放輪播" hidden>
+        <svg class="icon pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg>
+        <svg class="icon play" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+      </button>
+    </div>
     <p class="times"><svg class="icon" aria-hidden="true"><use href="#clock3"/></svg> 週一至週五 17:00 起，可選上課日</p>
     <div class="actions">
       <a href="#schedule" class="btn"><svg class="icon" aria-hidden="true"><use href="#calendar-days"/></svg> 看每週課表</a>
@@ -800,6 +854,87 @@ SOFTWARE.
 <footer><strong>武樂運動空間</strong> 桃園青埔 A18</footer>
 
 <script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const hero = document.querySelector('.hero');
+  const slides = [...hero.querySelectorAll('.hero-photo')];
+  const topics = hero.querySelectorAll('[aria-pressed]');
+  const toggle = hero.querySelector('.motion-toggle');
+  let slide = 0;
+  let visible = true;
+  let autoplay = !reducedMotion.matches && !navigator.connection?.saveData;
+  let timer;
+
+  function selectSlide(index) {
+    if (!slides[index].naturalWidth || slide === index) return;
+    if (!reducedMotion.matches) slides[slide].classList.add('leaving');
+    slide = index;
+    slides.forEach((image, i) => {
+      if (i === slide) image.classList.remove('leaving');
+      image.classList.toggle('active', i === index);
+      image.setAttribute('aria-hidden', i !== index);
+      topics[i].setAttribute('aria-pressed', i === index);
+    });
+  }
+  slides.forEach(image => {
+    image.addEventListener('transitionend', () => image.classList.remove('leaving'));
+    image.addEventListener('error', () => { topics[slides.indexOf(image)].hidden = true; });
+  });
+  function updatePlayback() {
+    clearInterval(timer);
+    const running = autoplay && visible && !document.hidden;
+    hero.classList.toggle('rotating', running);
+    toggle.classList.toggle('playing', autoplay);
+    toggle.title = autoplay ? '暫停輪播' : '播放輪播';
+    toggle.setAttribute('aria-label', toggle.title);
+    if (running) timer = setInterval(() => {
+      for (let step = 1; step < slides.length; step++) {
+        const next = (slide + step) % slides.length;
+        if (slides[next].naturalWidth) {
+          selectSlide(next);
+          break;
+        }
+      }
+    }, 5500);
+  }
+  topics.forEach((button, i) => button.addEventListener('click', () => {
+    autoplay = false;
+    selectSlide(i);
+    updatePlayback();
+  }));
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    autoplay = !autoplay;
+    updatePlayback();
+  });
+  document.addEventListener('visibilitychange', updatePlayback);
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) autoplay = false;
+    updatePlayback();
+  });
+  updatePlayback();
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updatePlayback();
+    }).observe(hero);
+
+    // Animate only on first entry; all content remains readable without JavaScript.
+    const reveal = new IntersectionObserver(entries => {
+      let offset = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const item = entry.target;
+        reveal.unobserve(item);
+        if (reducedMotion.matches) continue;
+        item.style.setProperty('--delay', Math.min(offset++ * 55, 220) + 'ms');
+        item.classList.add('arrived');
+      }
+    }, { threshold: .1 });
+    document.querySelectorAll('.title, .day, .pcard, .wh-card, .crs, .vcard, .gi, .why-img')
+      .forEach(item => reveal.observe(item));
+  }
+
   const menuToggle = document.querySelector('.menu-toggle');
   const menu = document.getElementById('menu-links');
   function setMenu(open) {
@@ -826,7 +961,7 @@ SOFTWARE.
 
   // Load the clip on approach, but leave playback to the visitor after a manual pause.
   const video = document.querySelector('video');
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+  if ('IntersectionObserver' in window && !reducedMotion.matches && !navigator.connection?.saveData) {
     let startOnEntry = true;
     video.addEventListener('play', () => { startOnEntry = false; });
     new IntersectionObserver(([entry]) => {
