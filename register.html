@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 武樂放學後運動才藝｜報名表</title>
+  <title>武樂兒童課後運動班｜青埔 A18 報名表</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
@@ -32,8 +32,9 @@
       top: 0;
       z-index: 100;
     }
-    .site-header .logo { color: var(--yellow); font-weight: 900; font-size: 1rem; }
-    .site-header .sep { color: rgba(255,255,255,.3); }
+    .site-header .logo { color: var(--yellow); font-weight: 900; font-size: 1rem; text-decoration: none; }
+    .schedule-link { margin-left: auto; color: white; font-size: .94rem; text-underline-offset: 4px; }
+    html { scroll-padding-top: 72px; }
     .site-header .sub { color: rgba(255,255,255,.6); font-size: .82rem; }
 
     /* Steps */
@@ -44,7 +45,7 @@
       align-items: center;
       justify-content: center;
     }
-    .step { display: flex; align-items: center; gap: 7px; color: rgba(255,255,255,.4); font-size: .8rem; font-weight: 700; }
+    .step { display: flex; align-items: center; gap: 7px; color: #c3ccda; font-size: .8rem; font-weight: 700; }
     .step.active { color: white; }
     .step.done { color: var(--yellow); }
     .step-num {
@@ -56,7 +57,11 @@
     .step.active .step-num { background: var(--orange); border-color: var(--orange); color: white; }
     .step.done .step-num { background: var(--yellow); border-color: var(--yellow); color: var(--navy); }
     .step-line { width: 36px; height: 2px; background: rgba(255,255,255,.2); margin: 0 8px; }
-    @media(max-width:480px){ .step-line { width: 16px; } .step span { display: none; } }
+    @media(max-width:480px){
+      .steps { padding: 12px 6px; }
+      .step { gap: 4px; font-size: .8rem; }
+      .step-line { width: 12px; margin: 0 5px; }
+    }
 
     /* Main */
     .main { max-width: 760px; margin: 0 auto; padding: 28px 18px 60px; }
@@ -69,7 +74,7 @@
       padding: 26px 28px;
       margin-bottom: 20px;
     }
-    .terms-hero .label-sm { color: var(--yellow); font-size: .75rem; font-weight: 900; letter-spacing: 2px; margin-bottom: 6px; }
+    .terms-hero .label-sm { color: var(--yellow); font-size: .9rem; font-weight: 900; margin-bottom: 6px; }
     .terms-hero h2 { font-size: 1.35rem; font-weight: 900; margin-bottom: 12px; }
     .terms-hero p { font-size: .86rem; line-height: 1.9; color: rgba(255,255,255,.78); }
 
@@ -250,6 +255,8 @@
     .btn-submit:hover { background: #c94d00; }
     .btn-submit:disabled { background: #bbb; cursor: not-allowed; }
     .submit-note { text-align: center; font-size: .76rem; color: var(--gray); margin-top: 10px; line-height: 1.6; }
+    .submit-error { color: #963111; background: #fff2e7; margin: 10px 0; padding: 14px; border-left: 4px solid var(--orange); line-height: 1.65; }
+    .submit-error a { color: var(--navy); font-weight: 700; }
 
     /* Thank you */
     .ty { text-align: center; padding: 60px 20px; }
@@ -273,16 +280,25 @@
       .ro, .co { width: 100%; }
       .cc { padding: 10px 12px; }
       .ty { padding: 40px 16px; }
-      .photo-radio { font-size: .8rem; }
+      .terms-card li, .terms-card p, .terms-hero p, .form-intro p,
+      .agree-label, .cc span, .fr > label, .ro, .co, .program-hint,
+      .program-course span, .program-detail strong, .photo-label, .submit-note { font-size: .94rem; }
+      .fr input[type="text"], .fr input[type="tel"], .fr input[type="date"],
+      .fr select, .fr textarea, .cond input { min-width: 0; font-size: 1rem; }
+      .ro, .co, .program-course { min-height: 44px; }
+      #programOptions { display: grid; grid-template-columns: minmax(0,1fr) minmax(9.25rem,1fr); }
+      #programOptions .co { padding: 8px; }
+      #programOptions input { flex-shrink: 0; }
+      .sec-title { line-height: 1.55; }
     }
   </style>
 </head>
 <body>
 
 <header class="site-header">
-  <span class="logo">武樂運動</span>
-  <span class="sep">｜</span>
-  <span class="sub">2026 放學後運動才藝｜報名表</span>
+  <a class="logo" href="index.html">武樂運動</a>
+  <span class="sub">兒童課後運動班｜報名表</span>
+  <a class="schedule-link" href="index.html#schedule" target="_blank" rel="noopener">查看課表</a>
 </header>
 
 <div class="steps" id="stepsBar">
@@ -297,9 +313,9 @@
 <div id="page1" class="main">
 
   <div class="terms-hero">
-    <div class="label-sm">2026 武樂放學後運動才藝</div>
+    <div class="label-sm">青埔 A18｜武樂兒童課後運動班</div>
     <h2>報名須知與服務條款</h2>
-    <p>感謝您報名武樂放學後運動才藝！本課程為兒童放學後運動才藝課程，內容包含武術、拳擊、體能、翻滾、球類活動及相關體驗課程。為了讓孩子能安全、順利參與，請家長務必完整閱讀以下報名須知，確認後再填寫報名資料。<br /><br />本課程主要以兒童運動、體能發展與團體活動為主，非一般安親班、課後照顧中心、幼兒園或文理補習班服務。</p>
+    <p>請家長先詳閱以下須知，再填寫孩子的資料及想參加的課程。收到報名後，我們會透過 LINE 確認時段、名額與費用。</p>
   </div>
 
   <div class="terms-card">
@@ -402,7 +418,7 @@
     <p>請完整填寫以下報名資料。送出後，武樂將依孩子年齡、課程適性、人力配置與名額狀況評估，並另行與家長確認實際課程安排與費用。</p>
   </div>
 
-  <form id="regForm" novalidate>
+  <form id="regForm" method="post">
 
     <!-- A -->
     <div class="form-section">
@@ -460,7 +476,7 @@
     <!-- B -->
     <div class="form-section">
       <div class="sec-title"><span class="sec-tag">B</span> 報名項目（必填，可複選）</div>
-      <p class="program-hint">請先選擇想參與的星期，再勾選該天想上的課程。此欄為必填，實際安排仍以武樂 LINE 確認為準。</p>
+      <p class="program-hint">先選星期，再勾選當天的課程。每個選取的星期都要選課，時段以武樂 LINE 確認為準。</p>
 
       <div class="fr">
         <label>想參與的星期<span class="req">*</span></label>
@@ -715,6 +731,10 @@
       </div>
     </div>
 
+    <p class="submit-error" id="submitError" role="alert" hidden>
+      目前無法確認是否收件，您填寫的資料仍保留在本頁。為避免重複報名，請先透過
+      <a href="https://lin.ee/Q8pqMSK" target="_blank" rel="noopener">武樂官方 LINE</a> 確認。
+    </p>
     <button type="submit" class="btn-submit" id="submitBtn">送出報名表</button>
     <p class="submit-note">送出後，武樂將儘快審核並透過 LINE 與您確認課程安排與費用。</p>
   </form>
@@ -724,7 +744,7 @@
 <div id="page3" class="main" style="display:none;">
   <div class="ty">
     <div class="ty-icon">✅</div>
-    <h2>報名表已成功送出！</h2>
+    <h2>武樂已收到報名表！</h2>
     <p>感謝您報名武樂放學後運動才藝。武樂將儘快審核資料，並透過 LINE 與您確認課程安排、費用與上課時間。</p>
     <a href="https://lin.ee/Q8pqMSK" target="_blank" rel="noopener" class="ty-line">加入武樂 LINE 官方帳號</a>
   </div>
@@ -811,23 +831,20 @@
   document.getElementById('regForm').addEventListener('submit', async function(e) {
     e.preventDefault();
 
-    const required = ['c1','c2','c3','c4'];
-    for (const n of required) {
-      if (!document.querySelector(`[name="${n}"]:checked`)) {
-        alert('請確認勾選所有必填同意事項。'); return;
-      }
-    }
-    if (!document.querySelector('[name="photoConsent"]:checked')) {
-      alert('請選擇照片／影片使用授權方式。'); return;
-    }
+    const btn = document.getElementById('submitBtn');
+    if (btn.disabled) return;
+    const submitError = document.getElementById('submitError');
+    submitError.hidden = true;
     const programs = [...this.querySelectorAll('[name="programDays"]:checked')].map(cb => cb.value);
     if (programs.length === 0) {
+      this.querySelector('[name="programDays"]').focus();
       alert('請至少選擇一個報名項目。'); return;
     }
     const courses = [...this.querySelectorAll('[name="programCourses"]:checked')].map(cb => cb.value);
     for (const day of programs) {
       const hasCourse = courses.some(course => course.startsWith(day));
       if (!hasCourse) {
+        this.querySelector(`[name="programCourses"][data-day="${day}"]`).focus();
         alert(`請勾選 ${day} 要參加的課程。`); return;
       }
     }
@@ -843,22 +860,30 @@
     fd.forEach((v, k) => { if (k !== 'diet' && k !== 'programDays' && k !== 'programCourses') data[k] = v; });
     data.submitTime = new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' });
 
-    const btn = document.getElementById('submitBtn');
     btn.disabled = true;
     btn.textContent = '送出中…';
-
-    if (!GAS_URL) { showTy(); return; }
-
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 30000);
     try {
-      await fetch(GAS_URL, {
-        method: 'POST', mode: 'no-cors',
+      if (!GAS_URL) throw new Error('Missing registration endpoint');
+      // Keep the plain-text POST compatible with Apps Script and read its acknowledgement.
+      const response = await fetch(GAS_URL, {
+        method: 'POST',
+        signal: controller.signal,
         body: JSON.stringify(data)
       });
+      if (!response.ok) throw new Error('Registration request failed');
+      const result = await response.json();
+      const acknowledged = result.ok === true || (result.ok === undefined && result.status === 'ok');
+      if (!acknowledged || result.error || result.status === 'error') throw new Error('Registration not acknowledged');
       showTy();
     } catch {
       btn.disabled = false;
       btn.textContent = '送出報名表';
-      alert('送出時發生錯誤，請重試或透過 LINE 聯繫武樂。');
+      submitError.hidden = false;
+      submitError.scrollIntoView({ block: 'center' });
+    } finally {
+      clearTimeout(timeout);
     }
   });
 
